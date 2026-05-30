@@ -1,9 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Astro Music",
-  description: "1 playlist a week, based on your sign."
+  metadataBase: new URL(siteUrl),
+  title: "Cosmic Queue",
+  description: "playlist based on the stars",
+  openGraph: {
+    title: "Cosmic Queue",
+    description: "playlist based on the stars",
+    images: [
+      {
+        url: "/cosmic-queue-share.png",
+        width: 1920,
+        height: 1080,
+        alt: "Cosmic Queue"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cosmic Queue",
+    description: "playlist based on the stars",
+    images: ["/cosmic-queue-share.png"]
+  }
 };
 
 export const viewport: Viewport = {
