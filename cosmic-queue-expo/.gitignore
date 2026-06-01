@@ -1,0 +1,10 @@
+.expo/
+.expo-shared/
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+npm-debug.*
+yarn-debug.*
+yarn-error.*

@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "Cosmic Queue",
+    "slug": "cosmic-queue",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "cosmicqueue",
+    "icon": "./assets/cosmicq-app-icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#ffffff",
+      "image": "./assets/cosmicq-logo.png",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cosmicqueue.app",
+      "usesAppleSignIn": true,
+      "infoPlist": {
+        "NSAppleMusicUsageDescription": "Cosmic Queue uses Apple Music access to create your weekly playlist in your library.",
+        "NSLocationWhenInUseUsageDescription": "Cosmic Queue uses your location to personalize local daily sky details.",
+        "LSApplicationQueriesSchemes": [
+          "music"
+        ]
+      },
+      "entitlements": {
+        "com.apple.developer.applesignin": [
+          "Default"
+        ],
+        "com.apple.developer.music-user-token": true
+      }
+    },
+    "android": {
+      "package": "com.cosmicqueue.app",
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-apple-authentication",
+      "expo-location",
+      "expo-notifications"
+    ],
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
